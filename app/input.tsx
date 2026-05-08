@@ -1,5 +1,4 @@
 import { Image } from "expo-image";
-import { Image as RNImage } from "react-native";
 import { useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -14,11 +13,7 @@ import {
 } from "react-native";
 
 const BANNER = require("../assets/banner/banner.png");
-const BANNER_META = RNImage.resolveAssetSource(BANNER);
-const BANNER_RATIO =
-  BANNER_META && BANNER_META.width
-    ? BANNER_META.width / BANNER_META.height
-    : 16 / 9;
+const BANNER_RATIO = 2;
 
 const DOWN_PAYMENT_OPTIONS = [5, 10, 15, 20, 25];
 const TERM_OPTIONS = [24, 36, 48, 60, 72];
@@ -35,7 +30,7 @@ export default function Input() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
